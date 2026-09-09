@@ -9,7 +9,7 @@ export const UserStorage = ({children}:any) => {
     const [token,setToken] = useState(localStorage.getItem('token')as string);
 
     const getUser = (token:string) => {
-        api.get('/user/get-user',{}).then(({data}) => {
+        api.get('/user/get-user',{headers:{Authorization:token}}).then(({data}) => {
             setUser(data.user);
             setLogin(true);
         }).catch((error)=> {
@@ -20,6 +20,12 @@ export const UserStorage = ({children}:any) => {
     useEffect (() => {
         getUser(token);
     },[token]);
+
+    const logOut = () => {
+        localStorage.removeItem('token');
+        setLogin(false);
+        setUser({});
+    }
 
     const handleLogin = (email:string,password:string) =>{
         api.post('/user/sign-in',{email,password}).then(({data}) => {
@@ -37,6 +43,7 @@ export const UserStorage = ({children}:any) => {
             login,
             user,
             handleLogin,
+            logOut
         }}>
             {children}
         </UserContext.Provider>

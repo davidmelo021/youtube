@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import {Container, 
     LogoContainer, 
     ButtonContainer, 
@@ -15,6 +16,7 @@ import MicIcon from '../../assets/microfone-gravador.png';
 import VideoIcon from '../../assets/video.png';
 import NotificationIcon from '../../assets/sino.png';
 import { useNavigate } from 'react-router-dom';
+import { UserContext } from '../../context/userContext';
 
 interface IProps {
     openMenu:boolean,
@@ -24,6 +26,7 @@ interface IProps {
 
 function Header({openMenu,setOpenMenu}:IProps){
 
+    const {login} = useContext(UserContext)
     const navigate = useNavigate();
 
     return(
@@ -61,9 +64,13 @@ function Header({openMenu,setOpenMenu}:IProps){
                 <ButtonIcon alt='' src={NotificationIcon}/>
             </ButtonContainer>
 
-            <ButtonContainer margin = '0 0 0 10px' onClick={() => navigate('/login')} >
+            {login?     
+             <ButtonContainer margin = '0 0 0 10px'  >
                 D
-            </ButtonContainer>
+             </ButtonContainer>
+             :
+             <button onClick={() =>navigate('/login')}>Fazer Login</button>
+           } 
             
         </HeaderButton>
        </Container>
