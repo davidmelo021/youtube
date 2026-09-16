@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Home from "../pages/home";
 import Shorts from "../pages/shorts";
-import Inscription from "../pages/inscricao";
+import Cadastro from "../pages/cadastro";
 import Login from "../pages/login";
 
 function AppRoutes() {
@@ -9,7 +9,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/shorts" element={<Shorts />} />
-      <Route path="/inscricao" element={<Inscription />} />
+      <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/login" element={<Login />} />
     </Routes>
   );
