@@ -26,8 +26,13 @@ interface IProps {
 
 function Header({openMenu,setOpenMenu}:IProps){
 
-    const {login} = useContext(UserContext)
+    const {login,logOut,user} = useContext(UserContext)
     const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logOut();
+        navigate('/');
+    }
 
     return(
        <Container>
@@ -64,13 +69,16 @@ function Header({openMenu,setOpenMenu}:IProps){
                 <ButtonIcon alt='' src={NotificationIcon}/>
             </ButtonContainer>
 
-            {login?     
-             <ButtonContainer margin = '0 0 0 10px'  >
-                D
-             </ButtonContainer>
-             :
-             <button onClick={() =>navigate('/login')}>Fazer Login</button>
-           } 
+            {login ? (
+             <>
+                <ButtonContainer margin='0 0 0 10px'>
+                     {user.name?.charAt(0).toUpperCase()}
+                </ButtonContainer>
+                <button onClick={handleLogout}>Sair</button>
+            </>
+            ) : (
+                <button onClick={() => navigate('/login')}>Fazer Login</button>
+            )}
             
         </HeaderButton>
        </Container>
