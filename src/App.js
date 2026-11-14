@@ -7,33 +7,45 @@ import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./routes/route";
 import { UserStorage } from "./context/userContext";
 
-function App() {
+
+const authPages = ['/login', '/cadastro'];
+
+function Layout() {
   const [openMenu, setOpenMenu] = useState(false);
+  const {pathname} = useLocation();
+
+  if (authPages.includes(pathname)) {
+    return <AppRoutes/>;
+  }
 
   return (
-    <UserStorage>
-
-     <BrowserRouter>
-       <div className="App">
-         <Header openMenu={openMenu} setOpenMenu={setOpenMenu} />
-         <Categories openMenu={openMenu} />
-         <div style={{ width: "100%", display: "flex" }}>
-           <Menu openMenu={openMenu} />
-           <div
-             style={{
-               width: "100%",
-               padding: "50px 70px",
-               boxSizing: "border-box",
-             }}
-           >
-             <AppRoutes />
-           </div>
-         </div>
-       </div>
-     </BrowserRouter>
-    
-    </UserStorage>
+    <div className="App">
+      <Header openMenu = {openMenu} setOpenMenu={setOpenMenu}/>
+      <Categories openMenu={openMenu}/>
+      <div style = {{width: '100%', display: 'flex'}}> 
+        <Menu openMenu = {openMenu}/>
+        <div
+          style={{
+            width: '100%',
+            padding: '50px 70px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <AppRoutes/>
+        </div>
+      </div>
+    </div>
   );
+}
+
+function App() {
+  return (
+    <UserStorage>
+      <BrowserRouter>
+        <Layout/>
+      </BrowserRouter>
+    </UserStorage>
+  )
 }
 
 export default App;

@@ -28,14 +28,15 @@ export const UserStorage = ({children}:any) => {
     }
 
     const handleLogin = (email:string,password:string) =>{
-        api.post('/user/sign-in',{email,password}).then(({data}) => {
-            setLogin(true);
+        return api.post('/user/sign-in',{email,password}).then(({data}) => {
             localStorage.setItem('token',data.token);
             setToken(data.token);
             getUser(data.token);
-        }).catch ((error) =>{
-            console.log('Não foi possível fazer login', error);
         })
+    }
+
+    const signUp = (name:string,email:string,password:string) => {
+        return api.post('/user/sign-up',{name,email,password}).then(() => handleLogin(email,password));
     }
 
     return (
